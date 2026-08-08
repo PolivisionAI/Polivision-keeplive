@@ -1,0 +1,21 @@
+name: Supabase Keep-Alive
+
+# Ye workflow har 3 din me Supabase database ko ek chhota "ping" bhejta hai
+# taaki free-tier project 7-din-inactivity ki wajah se pause na ho.
+# Kuch bhi manually karne ki zaroorat nahi - GitHub khud isse chalata rahega.
+
+on:
+  schedule:
+    - cron: "0 6 */3 * *"   # har 3 din me ek baar (UTC 06:00)
+  workflow_dispatch:         # "Run workflow" button se manually bhi chala sakte hain
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase (lightweight read)
+        run: |
+          curl -s -o /dev/null -w "Supabase ping status: %{http_code}\n" \
+            "https://rihnizgibwlenejbdlwe.supabase.co/rest/v1/app_config?select=key&limit=1" \
+            -H "apikey: sb_publishable_IMf-Fakg-PpIfHL5shJNDQ_uwIgdKMB" \
+            -H "Authorization: Bearer sb_publishable_IMf-Fakg-PpIfHL5shJNDQ_uwIgdKMB"
